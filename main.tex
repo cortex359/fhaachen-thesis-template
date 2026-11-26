@@ -78,6 +78,10 @@ kerning=true,
 spacing=true,
 final
 ]{microtype} % load after font packages
+% microtype has no spacing lists for the TS1 symbol encoding (°, €, •, ...),
+% so restrict interword spacing to T1 text fonts to avoid warnings.
+\DeclareMicrotypeSet[spacing]{T1text}{encoding=T1, family={rm*,sf*}}
+\UseMicrotypeSet[spacing]{T1text}
 
 %\usepackage[
 %  headheight=21.8pt, % required by scrlayer-scrpage
@@ -151,6 +155,7 @@ final
   giveninits=true,
   %── UNIFORM DATE OPTIONS ──
   date=iso,         % YYYY-MM-DD everywhere
+  seconds=true,     % required by date=iso (avoids a biblatex warning)
   urldate=iso,      % also YYYY-MM-DD for "visited on"
   alldates=iso,     % or "short", "long", "terse", "comp"
 ]{biblatex}
@@ -392,9 +397,6 @@ final
 
 % Glossary / Acronyms
 \usepackage[acronym, nohypertypes={acronym}, nomain, toc]{glossaries}
-% \makenoidxglossaries sorts the list within LaTeX, so no external tool
-% (makeglossaries/xindy) is needed. Only acronyms used in the text are listed.
-\makenoidxglossaries
 % Define your acronyms here. Usage: \gls{llm} for first use (expands), \gls{llm} again (short form),
 % \glspl{llm} for the plural.
 \newacronym{llm}{LLM}{Large Language Model}
@@ -441,6 +443,7 @@ final
     % \listoffigures
     % \listoftables
     % \listoflistings
+    % \makenoidxglossaries
     % \printnoidxglossary[type=\acronymtype, title=\acronymlisttitle]
 
     % Continuous page numbering: the main matter continues the roman page
