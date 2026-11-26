@@ -1,9 +1,116 @@
 \chapter{Background and Related Work}\label{background}
 
-\section{Theoretical Foundations}
+\section{Theoretical Foundations}\label{sec:foundations}
 
 % Introduce the theoretical background relevant to your thesis.
+
+% =============================================================================
+% EXAMPLES: Equations (amsmath)
+% =============================================================================
+% Equations are numbered continuously (1), (2), ... (see \counterwithout in
+% main.tex). Reference them with \eqref{label} or \autoref{label}.
+
+% --- Inline math -------------------------------------------------------------
+A classifier is a function $f\colon \mathcal{X} \to \mathcal{Y}$ that maps an
+input $x \in \mathcal{X}$ to one of $K$ classes $y \in \mathcal{Y}$.
+
+% --- Unnumbered display equation ----------------------------------------------
+For a dataset of $N$ samples, the empirical mean is
+\[
+  \bar{x} = \frac{1}{N} \sum_{i=1}^{N} x_i .
+\]
+
+% --- Numbered equation with label ---------------------------------------------
+The softmax function turns a vector of logits $\mathbf{z} \in \mathbb{R}^K$
+into a probability distribution:
+\begin{equation}
+  \operatorname{softmax}(\mathbf{z})_k
+    = \frac{\exp(z_k)}{\sum_{j=1}^{K} \exp(z_j)},
+    \qquad k = 1, \dots, K.
+  \label{eq:softmax}
+\end{equation}
+
+% --- Aligned equations (one number per line, \notag suppresses one) -----------
+Precision, recall and the F1 score are defined via true positives (TP),
+false positives (FP) and false negatives (FN):
+\begin{align}
+  \text{Precision} &= \frac{\text{TP}}{\text{TP} + \text{FP}}, &
+  \text{Recall}    &= \frac{\text{TP}}{\text{TP} + \text{FN}},
+  \label{eq:precision_recall} \\[8mm]
+  F_1 &= 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}
+                      {\text{Precision} + \text{Recall}}
+       \notag \\[4mm]
+      &= \frac{2\,\text{TP}}{2\,\text{TP} + \text{FP} + \text{FN}}.
+  \label{eq:f1}
+\end{align}
+
+% --- Sub-numbered equations (3a), (3b) ------------------------------------------
+\begin{subequations}\label{eq:attention}
+  The scaled dot-product attention of a Transformer is computed in two steps:
+  \begin{align}
+    \mathbf{A} &= \operatorname{softmax}\!\left(
+                    \frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}} \right),
+    \label{eq:attention_weights} \\
+    \operatorname{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V})
+               &= \mathbf{A}\mathbf{V}.
+    \label{eq:attention_output}
+  \end{align}
+\end{subequations}
+
+% --- Case distinction ---------------------------------------------------------
+The ReLU activation is defined piecewise:
+\begin{equation}
+  \operatorname{ReLU}(x) =
+  \begin{cases}
+    x & \text{if } x > 0, \\
+    0 & \text{otherwise.}
+  \end{cases}
+  \label{eq:relu}
+\end{equation}
+
+% --- Matrices -------------------------------------------------------------------
+For a binary task, the confusion matrix $\mathbf{C}$ and an example weight
+matrix $\mathbf{W}$ read
+\begin{equation}
+  \mathbf{C} =
+  \begin{pmatrix}
+    \text{TP} & \text{FN} \\
+    \text{FP} & \text{TN}
+  \end{pmatrix},
+  \qquad
+  \mathbf{W} =
+  \begin{bmatrix}
+    w_{11} & \cdots & w_{1n} \\
+    \vdots & \ddots & \vdots \\
+    w_{m1} & \cdots & w_{mn}
+  \end{bmatrix}.
+  \label{eq:matrices}
+\end{equation}
+
+% --- Multi-line equation with a single number (split) -------------------------
+% split aligns the lines at & (here: the equals signs) and gives the whole
+% block one number. For a single equation that is simply too long for one
+% line and has no natural alignment point, use multline instead.
+The cross-entropy loss over a dataset with one-hot labels $y_{i,k}$ and
+predicted probabilities $p_{i,k}$ simplifies to
+\begin{equation}
+  \begin{split}
+    \mathcal{L}(\boldsymbol{\theta})
+      &= -\frac{1}{N} \sum_{i=1}^{N} \sum_{k=1}^{K} y_{i,k} \log p_{i,k}
+         + \lambda \lVert \boldsymbol{\theta} \rVert_2^2 \\
+      &= -\frac{1}{N} \sum_{i=1}^{N} \log p_{i,y_i}
+         + \lambda \sum_{j} \theta_j^2 .
+  \end{split}
+  \label{eq:cross_entropy}
+\end{equation}
+
+Equations can be referenced as \eqref{eq:softmax} or \autoref{eq:relu};
+sub-equations as \eqref{eq:attention_weights}, or the whole group as
+\eqref{eq:attention}.
 
 \section{Related Work}
 
 % Discuss existing research and how your work relates to or differs from it.
+
+Recent \glspl{llm} are often combined with \gls{rag} to ground their output
+in external documents.

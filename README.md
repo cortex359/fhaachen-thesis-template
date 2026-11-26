@@ -86,6 +86,30 @@ Die Dokumentklassen-Option muss ebenfalls angepasst werden:
 ]{scrreprt}
 ```
 
+## Verzeichnisse
+
+Abbildungs-, Tabellen-, Quellcode- und Abkürzungsverzeichnis sind vorbereitet, aber standardmäßig auskommentiert, da sie für Abschlussarbeiten am FB9 der FH Aachen in der Regel überflüssig sind. Will man sie dennoch erstellen, lassen sich die passenden Zeilen direkt nach `\tableofcontents` in `main.tex` einkommentieren:
+
+```latex
+\listoffigures
+\listoftables
+\listoflistings
+\printnoidxglossary[type=\acronymtype, title=\acronymlisttitle]
+```
+
+### Abkürzungen
+
+Abkürzungen werden in `main.tex` mit `\newacronym` definiert und im Text mit `\gls{...}` verwendet. Beim ersten Vorkommen wird die Langform ausgeschrieben, danach nur die Kurzform. Das funktioniert auch ohne Abkürzungsverzeichnis. Ist es aktiviert, enthält es nur tatsächlich verwendete Einträge.
+
+```latex
+\newacronym{llm}{LLM}{Large Language Model}   % in main.tex
+\gls{llm}, \glspl{llm}, \acrshort{llm}, \acrlong{llm}, \acrfull{llm}   % im Text
+```
+
+## Querverweise
+
+`\autoref{label}` setzt den Typ automatisch und sprachabhängig davor (z.B. „Figure 2“ bzw. „Abbildung 2“, „Chapter 3“ bzw. „Kapitel 3“). Für Gleichungen eignet sich `\eqref{label}`, das die Nummer in Klammern ausgibt.
+
 ## Literaturverwaltung
 
 Das Template nutzt **biblatex** mit **biber** als Backend. Quellen werden in `references.bib` gepflegt.
@@ -147,6 +171,24 @@ Benötigt Inkscape und `-shell-escape`:
 ```latex
 \includesvg[width=0.6\textwidth]{./pic/example}  % ohne .svg-Endung
 ```
+
+### Teilabbildungen
+
+Mehrere Grafiken in einer Abbildung mit eigenen Unterschriften (a), (b) werden über `subfigure` (Paket subcaption) gesetzt, siehe `doc/05_results.tex`. Die Beispiel-Plots erzeugt `python plots/make_example_plots.py`.
+
+## Tabellen
+
+Beispiele im Dokument:
+
+- einfache Tabelle mit booktabs (`doc/02_introduction.tex`)
+- Tabelle mit fester Breite und umbrechender Textspalte (`tabularx`) sowie am Dezimaltrenner ausgerichteten Zahlenspalten (siunitx-Spaltentyp `S`) (`doc/04_methods.tex`)
+- gedrehte Tabelle (`sidewaystable`) mit verbundenen Zellen (`\multirow`), gruppierten Spaltenköpfen (`\cmidrule`) und Tabellenfußnoten (`threeparttable`) (`doc/appendix.tex`)
+
+## Gleichungen und Einheiten
+
+`doc/03_background.tex` zeigt Inline-Formeln, unnummerierte und nummerierte Gleichungen, `align`, `subequations`, `cases`, Matrizen und mehrzeilige Gleichungen mit einer Nummer (`split`). Gleichungen werden durchgehend nummeriert.
+
+Zahlen und Einheiten werden mit siunitx gesetzt (`\num`, `\qty`, `\numrange`, `\qtyrange`, `\numlist`, siehe `doc/04_methods.tex`). Dezimal- und Tausendertrennzeichen richten sich nach `\templateLanguage`.
 
 ## Code-Listings (minted)
 

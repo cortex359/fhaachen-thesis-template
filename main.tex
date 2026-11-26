@@ -18,6 +18,7 @@
   english,         % change to ngerman for German
   parskip=half,
   bibliography=toc,
+  listof=totoc,
   numbers=noenddot,
   %BCOR=1cm,         % reserve 1 cm for the binding gutter
   %DIV=12
@@ -335,9 +336,17 @@ final
 \ifthenelse{\equal{\templateLanguage}{english}}{%
   \renewcaptionname{english}{\contentsname}{\textbf{Contents}}
   \renewcaptionname{english}{\bibname}{\textbf{References}}
+  \newcommand{\acronymlisttitle}{List of Abbreviations}
+  % names used by \autoref (hyperref defaults are lowercase in English)
+  \renewcaptionname{english}{\chapterautorefname}{Chapter}
+  \renewcaptionname{english}{\sectionautorefname}{Section}
+  \renewcaptionname{english}{\subsectionautorefname}{Section}
+  \providecaptionname{english}{\listingautorefname}{Listing}
 }{%
   \renewcaptionname{ngerman}{\contentsname}{\textbf{Inhaltsverzeichnis}}
   \renewcaptionname{ngerman}{\bibname}{\textbf{Literaturverzeichnis}}
+  \newcommand{\acronymlisttitle}{Abkürzungsverzeichnis}
+  \providecaptionname{ngerman}{\listingautorefname}{Quellcode}
 }
 
 
@@ -350,7 +359,7 @@ final
 \definecolor{codepurple}{HTML}{C42043}
 \definecolor{backcolor}{HTML}{f9f9f9}
 
-\usepackage{minted}
+\usepackage[newfloat]{minted} % newfloat: listing float integrates with KOMA-Script lists
 
 \setminted{
     frame=single,
@@ -360,6 +369,13 @@ final
     breaklines=true,
     linenos=true,
 }
+
+\counterwithout{listing}{chapter} % continuous numbering like figures/tables
+
+% German names for the listing float and its list
+\ifthenelse{\equal{\templateLanguage}{ngerman}}{%
+  \SetupFloatingEnvironment{listing}{name=Quellcode, listname=Quellcodeverzeichnis}
+}{}
 
 % Custom listing environments (optional, add your own as needed)
 % \newenvironment{instructionlisting}{\captionsetup{type=listing, name=Instruction}}{}
@@ -375,8 +391,12 @@ final
 %\hyphenation{Spe-cial-Word}  % manual hyphenation hints
 
 % Glossary / Acronyms
-\usepackage[acronym, nohypertypes={acronym}, nomain]{glossaries}
-% Define your acronyms here. Usage: \gls{llm} for first use (expands), \gls{llm} again (short form)
+\usepackage[acronym, nohypertypes={acronym}, nomain, toc]{glossaries}
+% \makenoidxglossaries sorts the list within LaTeX, so no external tool
+% (makeglossaries/xindy) is needed. Only acronyms used in the text are listed.
+\makenoidxglossaries
+% Define your acronyms here. Usage: \gls{llm} for first use (expands), \gls{llm} again (short form),
+% \glspl{llm} for the plural.
 \newacronym{llm}{LLM}{Large Language Model}
 \newacronym{nlp}{NLP}{Natural Language Processing}
 \newacronym{rag}{RAG}{Retrieval-Augmented Generation}
@@ -414,6 +434,14 @@ final
     \renewcommand*{\@dotsep}{1} % gap between ToC dots
     \makeatother
     \tableofcontents
+
+    % Optional lists of figures, tables, listings and abbreviations
+    % These are usually NOT required for almost all Bachelor's and Master's
+    % theses at the FB9 department of FH Aachen. Uncomment to enable.
+    % \listoffigures
+    % \listoftables
+    % \listoflistings
+    % \printnoidxglossary[type=\acronymtype, title=\acronymlisttitle]
 
     % Continuous page numbering: the main matter continues the roman page
     % count as arabic numbers (e.g. front matter ends at VI → main matter

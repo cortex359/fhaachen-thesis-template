@@ -6,6 +6,41 @@
 
 You can cite references like \cite{thelenAIxcellentVibesGermEval2025}.
 
+% =============================================================================
+% EXAMPLE: Acronyms (glossaries)
+% =============================================================================
+% Acronyms are defined in main.tex with \newacronym. The first \gls expands the
+% acronym, later uses print the short form. Only used acronyms appear in the
+% List of Abbreviations.
+Research in \gls{nlp} has changed considerably with the rise of
+\glspl{llm}. After its first use, an acronym is printed in its short form:
+\gls{nlp}, \gls{llm}. Specific forms can be forced with \acrshort{rag},
+\acrlong{rag} or \acrfull{rag}.
+
+% =============================================================================
+% EXAMPLE: Footnotes
+% =============================================================================
+% Place \footnote directly after the word or punctuation mark, without a space.
+Footnotes are suitable for short remarks that would interrupt the flow of
+the text.\footnote{Footnotes are numbered continuously throughout the
+document.} They are also a common place for links to software or
+datasets.\footnote{See for example \url{https://pygments.org/}, the
+highlighter used by minted.}
+
+% =============================================================================
+% EXAMPLE: Cross-references
+% =============================================================================
+% \autoref adds the type (Figure, Table, ...) automatically and creates a link.
+% Use \eqref for equations to get the number in parentheses.
+\autoref{fig:pgf_example} shows a PGF figure and \autoref{tab:example}
+a simple table. The theoretical foundations follow in \autoref{background},
+including \autoref{eq:softmax} and the metrics in \eqref{eq:f1}.
+\autoref{methods} describes the data (\autoref{tab:datasets}), and
+\autoref{fig:subfig_example} in \autoref{results} combines two plots, of
+which \autoref{fig:sub_f1} shows per-class scores. The appendix contains
+source code (\autoref{lst:example_python}) and a rotated table
+(\autoref{tab:sideways}).
+
 \section{Research Questions}
 
 % State the research questions or hypotheses your thesis addresses.
@@ -66,8 +101,6 @@ You can cite references like \cite{thelenAIxcellentVibesGermEval2025}.
 % =============================================================================
 \begin{table}[ht]
     \centering
-    \caption{Example results table using booktabs.}
-    \label{tab:example}
     \begin{tabular}{lcc}
         \toprule
         Method & Accuracy & F1 Score \\
@@ -76,4 +109,6 @@ You can cite references like \cite{thelenAIxcellentVibesGermEval2025}.
         Proposed & 0.89 & 0.87 \\
         \bottomrule
     \end{tabular}
+    \caption{Example results table using booktabs.}
+    \label{tab:example}
 \end{table}

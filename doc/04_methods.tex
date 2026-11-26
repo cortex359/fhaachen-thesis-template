@@ -6,6 +6,54 @@
 
 % Describe the data or materials used.
 
+% =============================================================================
+% EXAMPLE: Table with tabularx and siunitx columns
+% =============================================================================
+% tabularx stretches the table to a given width: the X column takes up the
+% remaining space and wraps its text. The siunitx S column aligns numbers at
+% the decimal separator; table-format=5.0 means 5 integer and 0 decimal digits.
+% Put non-numeric cells in an S column in braces, e.g. {Samples}.
+\begin{table}[ht]
+    \centering
+    \begin{tabularx}{\textwidth}{
+        l
+        X
+        S[table-format=5.0]
+        S[table-format=3.1]
+    }
+        \toprule
+        Dataset & Description & {Samples} & {Avg.\ tokens} \\
+        \midrule
+        Train      & Comments collected from the platform and annotated by
+                     three annotators. & 37057 & 42.3 \\
+        Validation & Random split of the training data, used for
+                     hyperparameter selection. & 4118 & 41.9 \\
+        Test       & Held-out data released by the task organisers. & 9229 & 118.0 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Example dataset overview using tabularx and siunitx columns.}
+    \label{tab:datasets}
+\end{table}
+
 \section{Approach}
 
 % Describe your approach or experimental setup.
+
+% =============================================================================
+% EXAMPLE: Numbers and units with siunitx
+% =============================================================================
+% \num formats numbers, \qty a number with unit, \unit a unit alone. Decimal
+% and digit group separators follow \templateLanguage (see main.tex):
+% 12,345.6 in English, 12.345,6 in German.
+The model has \num{335000000} parameters and was trained with a learning
+rate of \num{2e-5} and a batch size of \num{32} for \qty{3.5}{\hour} on a GPU
+with \qty{80}{\giga\byte} of memory. Larger numbers are grouped
+automatically, e.g.\ \num{12345.678}.
+
+Ranges and lists are typeset consistently, e.g.\ batch sizes of
+\numlist{8;16;32}, learning rates between \numrange{1e-5}{5e-5}, and a
+room temperature of \qtyrange{20}{25}{\degreeCelsius}. The model reached an
+accuracy of \qty{87.3}{\percent}. Further units: \qty{2.4}{\giga\hertz},
+\qty{450}{\watt}, \qty{1.5}{\litre}\footnote{The unit symbol for litre is
+redefined as \unit{\litre} in \texttt{main.tex} via \texttt{\textbackslash
+DeclareSIUnit}.}.
