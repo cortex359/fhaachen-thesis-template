@@ -1,5 +1,7 @@
 # LaTeX-Vorlage für Abschlussarbeiten an der FH Aachen
 
+![Beispielseiten der Vorlage: Titelseite, Inhaltsverzeichnis, Gleichungen, Tabellen, Abbildungen und Code-Listing](./imgs/hero.png)
+
 LaTeX-Template für Bachelor- und Masterarbeiten an der FH Aachen, basierend auf KOMA-Script (`scrreprt`). Zweiseitiges Layout, Palatino-Schrift, automatische Literaturverwaltung mit biblatex/biber und Syntax-Highlighting mit minted.
 
 ## Schnellstart
